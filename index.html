@@ -4,6 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title> My developer Portfolio</title>
+        <link rel="stylesheet" href="style.css">
     </head>
 
     <body>
@@ -22,10 +23,21 @@
         </header>
         <main>
             <section id="home">
-                <h2> I am an aspiring fullstack developer, learning html and css</h2>
-                <p> I am a self-taught developer with a passion for creating web applications. I have experience in HTML, CSS, and JavaScript, and I am constantly learning new technologies to improve my skills. My goal is to build responsive and user-friendly websites that provide a great user experience.</p>
-                <button>view My Projects</button>
-            </section>
+    <p class="intro">HELLO, I'M</p>
+    <h2>Abraham Zion</h2>
+
+    <h3>Aspiring Full-Stack Developer</h3>
+    <p>
+        I build web applications and explore technology-driven
+        solutions to real-world problems. I'm passionate about
+        software development, backend engineering and continuous learning.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#projects" class="btn-primary">Explore My Projects</a>
+        <a href="#contact" class="btn-secondary">Contact Me</a>
+    </div>
+</section>
             <section id="about">
                 <h2>About Me</h2>
                 <p>
@@ -54,14 +66,55 @@
                     </ul>
                 </section>
                 <section id="projects">
-                    <h2>My Projects</h2>
+                <h2>My Projects</h2>
+                <p>Here are some of the projects I have worked on.</p>
+
+                <div class="project-container">
+
                     <div class="project-card">
                         <h3>ZAIEON Schools</h3>
-                        <p>A school management application.</p>
+                        <p>A school management system designed to simplify academic administration.</p>
                     </div>
-        </main>
 
-    
+                    <div class="project-card">
+                        <h3>CampusHelp</h3>
+                        <p>A campus support ticket management system for students and staff.</p>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>Snake Game</h3>
+                        <p>A classic snake game built with HTML, CSS and JavaScript.</p>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>Weather App</h3>
+                        <p>A weather application that displays weather information using JavaScript.</p>
+                        </div>
+
+                        </div>
+                </section>
+                <section id="contact">
+    <h2>Contact Me</h2>
+    <p>Interested in working together or discussing a project? Get in touch.</p>
+
+    <form id="contact-form">
+        <input type="text" id="name" placeholder="Your Name" required>
+
+        <input type="email" id="email" placeholder="Your Email" required>
+
+        <textarea id="message" placeholder="Your Message" required></textarea>
+
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+        </main>
+        <footer>
+    <p>&copy; 2026 Abraham Zion. All rights reserved.</p>
+    <p>Built with HTML, CSS and JavaScript.</p>
+</footer>
+
+    <script src="script.js"></script>
     </body>
     
 </html>
