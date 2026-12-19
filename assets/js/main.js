@@ -334,6 +334,40 @@
         'File loading and layout logic separated into focused source files'
       ],
       links: [{ label: 'View source on GitHub', href: 'https://github.com/abrahamzion01/ascii-art' }]
+    },
+    'portfolio': {
+      kicker: '07 · Frontend & delivery · HTML, Tailwind CSS, vanilla JS',
+      title: 'Portfolio Website',
+      tags: ['HTML5', 'Tailwind CSS v4', 'JavaScript', 'Vercel', 'GitHub'],
+      challenge: 'A portfolio has to do two jobs at once: show engineering judgement and survive real-world use. It needed to load fast on a phone, read well in either theme, work without a framework, and stay easy to update without a CMS or a build server.',
+      build: 'A static site with semantic HTML, a compiled Tailwind CSS v4 stylesheet and dependency-free JavaScript. The visual system is a custom "Signal & Slate" token set with light and dark palettes, self-hosted Manrope, Instrument Serif and JetBrains Mono, and hand-built components for the project cards, case-study dialog and contact form. Fonts are embedded as data URIs, interactions are progressively enhanced, and the site deploys to Vercel automatically from GitHub.',
+      highlights: [
+        'Filterable project grid with accessible case-study dialogs and focus restoration',
+        'Light/dark theme remembered in localStorage with no flash on first paint',
+        'Client-side contact validation that prepares a mailto draft — no server needed',
+        'Vercel + GitHub integration: every push to the production branch deploys automatically'
+      ],
+      links: [
+        { label: 'View live site', href: 'https://portfolio-zion-8e4a.vercel.app/' },
+        { label: 'View source on GitHub', href: 'https://github.com/abrahamzion01/developers_portfolio' }
+      ]
+    },
+    'shopsphere': {
+      kicker: '08 · Frontend · Bootstrap 5 + vanilla JavaScript',
+      title: 'ShopSphere',
+      tags: ['HTML5', 'CSS3', 'Bootstrap 5', 'JavaScript', 'Local Storage'],
+      challenge: 'Small online stores need a storefront that feels complete — browsing, filtering, a cart and checkout — without adopting a heavy framework or a backend just to demonstrate the experience.',
+      build: 'A responsive landing page built with Bootstrap 5 and vanilla JavaScript. Products are rendered from a data array into a responsive grid, category buttons filter the catalogue in place, and an offcanvas cart tracks quantities, removes items and totals the order with a demo checkout. The theme toggle persists in localStorage and the newsletter form validates inline.',
+      highlights: [
+        'Eight-product catalogue rendered dynamically with ratings and tags',
+        'Category filters for electronics, fashion and home',
+        'Offcanvas cart with quantity controls, running total and demo checkout',
+        'Persisted dark mode and validated newsletter signup'
+      ],
+      links: [
+        { label: 'View live site', href: 'https://shopsphere-rose-seven.vercel.app/' },
+        { label: 'View source on GitHub', href: 'https://github.com/abrahamzion01/shopsphere' }
+      ]
     }
   };
 

@@ -14,7 +14,7 @@ and it works. Tailwind CSS v4 is only used at development time to compile `asset
 - **Homepage** with hero, live-style profile code card, tech ticker and snapshot metrics.
 - **About** with profile ID card and working principles.
 - **Expertise** bento grid covering full-stack product engineering, backend/API design, grounded AI and delivery.
-- **Selected work** — six real projects with filterable cards (Full-stack, AI & automation, Frontend, Backend & CLI), interface/flow/terminal previews, and an open placeholder tile for the next project.
+- **Selected work** — eight real projects with filterable cards (Full-stack, AI & automation, Frontend, Backend & CLI), interface/flow/terminal previews, and an open placeholder tile for the next project.
 - **Case-study dialog** for every project (keyboard accessible, Esc/backdrop close, focus returns to the trigger).
 - **Experience & education** from Talent Nation and Federal University Lokoja, plus engineering defaults and relocation availability.
 - **Contact panel** with click-to-copy email, phone, location, social links and a fully client-side validated message form that prepares an email draft.
@@ -32,6 +32,8 @@ and it works. Tailwind CSS v4 is only used at development time to compile `asset
 | 04 | **SkyCast Weather** — dependency-free weather dashboard with geolocation and 5-day forecast | HTML, CSS, JavaScript, Open-Meteo | [weather_app](https://github.com/abrahamzion01/weather_app) |
 | 05 | **Snake Game** — canvas game with pause/restart, speed ramp and saved high score | HTML5 Canvas, JavaScript, Local Storage | [snake-game-](https://github.com/abrahamzion01/snake-game-) |
 | 06 | **ASCII Art Generator** — CLI that renders text as banner art in three styles | Go (standard library only) | [ascii-art](https://github.com/abrahamzion01/ascii-art) |
+| 07 | **Portfolio Website** — this site: custom design system, accessible case studies and a client-side contact flow | HTML, Tailwind CSS v4, JavaScript, Vercel | [developers_portfolio](https://github.com/abrahamzion01/developers_portfolio) |
+| 08 | **ShopSphere** — responsive e-commerce storefront with category filters, cart drawer and saved theme | HTML, Bootstrap 5, JavaScript | [shopsphere](https://github.com/abrahamzion01/shopsphere) |
 
 Preview mockups inside project cards are labelled as interface/flow/game/terminal previews and are
 illustrative — each card links to the real repository for the actual implementation.
@@ -179,7 +181,7 @@ on the host.
   no horizontal overflow at any width.
 - 70 desktop + 23 mobile interaction checks: theme toggle/persistence, mobile menu (focus, Esc,
   outside click, link navigation), project filters and counts, case-study dialog (open/close/focus
-  restore for all six slugs), copy-email, invalid/valid/reset/honeypot form flows, scroll-spy,
+  restore for all eight slugs), copy-email, invalid/valid/reset/honeypot form flows, scroll-spy,
   back-to-top, and no console errors.
 - axe-core accessibility audit: 0 violations on desktop light/dark, mobile light, dialog open, and
   form success state. Remaining "incomplete" checks are hero text over a decorative radial gradient;
