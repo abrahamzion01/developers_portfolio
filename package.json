@@ -1,0 +1,24 @@
+{
+  "name": "abraham-zion-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio of Abraham Zion — full-stack developer. Static HTML, Tailwind CSS v4 and vanilla JavaScript.",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --watch",
+    "serve": "python3 -m http.server 4173",
+    "dev": "npm run build:css && npm run serve"
+  },
+  "keywords": [
+    "portfolio",
+    "full-stack-developer",
+    "tailwindcss",
+    "static-site"
+  ],
+  "author": "Abraham Zion",
+  "license": "MIT",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

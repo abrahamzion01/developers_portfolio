@@ -1,120 +1,1507 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title> My developer Portfolio</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abraham Zion — Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of Abraham Zion, a full-stack developer in Abuja, Nigeria, building reliable web products, backend APIs and grounded AI automation with Go, Python, TypeScript and Next.js.">
+  <meta name="author" content="Abraham Zion">
+  <meta name="theme-color" content="#f3efe5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abraham Zion — Full-Stack Developer">
+  <meta property="og:description" content="Full-stack craft with backend depth. Explore selected work across web products, APIs and AI automation.">
+  <meta property="og:image" content="assets/images/og-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Abraham Zion — Full-Stack Developer">
+  <meta name="twitter:description" content="Full-stack craft with backend depth. Selected work across web products, APIs and AI automation.">
+  <meta name="twitter:image" content="assets/images/og-preview.png">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
 
-    <body>
+  <!-- Set the theme before first paint to avoid a flash of the wrong colour scheme. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('az-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.classList.toggle('dark', saved === 'dark' || (!saved && prefersDark));
+      } catch (error) {
+        root.classList.remove('dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-        <header>
-            <h1>MY PORTFOLIO</h1>
+  <!-- Inline icon sprite (Lucide-style strokes + Simple Icons brand marks) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14.5 14.5 0 0 1 4 9 14.5 14.5 0 0 1-4 9 14.5 14.5 0 0 1-4-9 14.5 14.5 0 0 1 4-9Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H7a5 5 0 0 1-.9-9.92A6 6 0 0 1 17.7 9.6 4.75 4.75 0 0 1 17.5 19Z"/></symbol>
+    <symbol id="i-cloud-rain" viewBox="0 0 24 24"><path d="M17.5 15H7a5 5 0 0 1-.9-9.92A6 6 0 0 1 17.7 5.6 4.75 4.75 0 0 1 17.5 15Z"/><path d="M8 19v2M12 19v3M16 19v2"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13Zm1.78 13.02H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+  </svg>
 
-            <nav>
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="#contact">Contact</a>
-            </nav>
-        
-        </header>
-        <main>
-            <section id="home">
-    <p class="intro">HELLO, I'M</p>
-    <h2>Abraham Zion</h2>
+  <!-- ======================================================================
+       Header
+       ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container-shell">
+      <div class="flex h-[4.5rem] items-center justify-between gap-3">
+        <a href="#home" class="brand flex items-center gap-2.5">
+          <span class="brand-mark" aria-hidden="true">AZ</span>
+          <span class="sr-only min-[400px]:hidden">Abraham Zion — full-stack developer, back to top</span>
+          <span class="hidden flex-col leading-none min-[400px]:flex">
+            <span class="text-[15px] font-bold tracking-[-0.025em] text-ink">Abraham Zion</span>
+            <span class="mt-1 font-mono text-[8.5px] font-medium uppercase tracking-[0.17em] text-muted">Full-stack developer</span>
+          </span>
+        </a>
 
-    <h3>Aspiring Full-Stack Developer</h3>
-    <p>
-        I build web applications and explore technology-driven
-        solutions to real-world problems. I'm passionate about
-        software development, backend engineering and continuous learning.
-    </p>
+        <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#expertise">Expertise</a>
+          <a class="nav-link" href="#projects">Work</a>
+          <a class="nav-link" href="#experience">Experience</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </nav>
 
-    <div class="hero-buttons">
-        <a href="#projects" class="btn-primary">Explore My Projects</a>
-        <a href="#contact" class="btn-secondary">Contact Me</a>
+        <div class="flex items-center gap-2">
+          <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to dark theme" title="Switch to dark theme">
+            <svg class="icon h-[18px] w-[18px] dark:hidden" aria-hidden="true"><use href="#i-moon"></use></svg>
+            <svg class="icon hidden h-[18px] w-[18px] dark:block" aria-hidden="true"><use href="#i-sun"></use></svg>
+          </button>
+          <a href="#contact" class="btn btn-primary hidden !min-h-[2.5rem] !px-4 !py-2.5 !text-[13px] sm:inline-flex">
+            Let's talk
+            <svg class="icon icon-arrow text-[0.85rem]" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </a>
+          <button type="button" id="menu-toggle" class="icon-btn lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg class="icon menu-open h-5 w-5" aria-hidden="true"><use href="#i-menu"></use></svg>
+            <svg class="icon menu-close hidden h-5 w-5" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+      </div>
     </div>
-</section>
-            <section id="about">
-                <h2>About Me</h2>
-                <p>
-                I am currently developing my skills in Python,
-                JavaScript, HTML, CSS and backend development.
+
+    <div id="mobile-menu" class="mobile-menu lg:hidden" hidden>
+      <nav aria-label="Mobile">
+        <a class="mobile-link" href="#about"><span>About</span><svg class="icon text-[0.9rem] text-muted" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+        <a class="mobile-link" href="#expertise"><span>Expertise</span><svg class="icon text-[0.9rem] text-muted" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+        <a class="mobile-link" href="#projects"><span>Work</span><svg class="icon text-[0.9rem] text-muted" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+        <a class="mobile-link" href="#experience"><span>Experience</span><svg class="icon text-[0.9rem] text-muted" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+        <a class="mobile-link" href="#contact"><span>Contact</span><svg class="icon text-[0.9rem] text-muted" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      </nav>
+      <div class="mt-3 grid grid-cols-2 gap-2 border-t border-line px-1 pt-3">
+        <a href="https://github.com/abrahamzion01" target="_blank" rel="noopener noreferrer" class="btn btn-secondary !min-h-[2.6rem] !px-3 !py-2.5 !text-[13px]">
+          <svg class="icon icon-brand text-[0.95rem]" aria-hidden="true"><use href="#i-github"></use></svg> GitHub
+        </a>
+        <a href="#contact" class="btn btn-primary !min-h-[2.6rem] !px-3 !py-2.5 !text-[13px]">Hire me</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ====================================================================
+         Hero
+         ==================================================================== -->
+    <section id="home" class="hero-bg pb-0 pt-28 sm:pt-36" aria-labelledby="hero-title">
+      <div class="hero-aura" aria-hidden="true"></div>
+      <div class="container-shell relative">
+        <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-8 xl:gap-10">
+          <div class="reveal lg:col-span-7">
+            <div class="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.14em] text-ink-soft sm:text-[10px]">
+              <span class="availability-dot" aria-hidden="true"></span>
+              Open to remote &amp; relocation roles
+            </div>
+
+            <p class="mt-7 font-mono text-[10.5px] font-medium uppercase tracking-[0.19em] text-muted">
+              Abraham Zion <span class="mx-1.5 text-line-strong">/</span> Abuja, Nigeria
+            </p>
+
+            <h1 id="hero-title" class="hero-title">
+              Full-stack craft,
+              <span class="mt-1 block sm:mt-2">with <span class="serif-accent">backend depth.</span></span>
+            </h1>
+
+            <p class="hero-lead">
+              I'm Abraham Zion, a full-stack developer who turns complex workflows into fast, dependable web products. I design the interface, build the API, model the data — and automate the repetitive work in between with Go, Python, TypeScript and AI.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#projects" class="btn btn-primary">
+                Explore selected work
+                <svg class="icon icon-arrow text-[0.9rem]" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+              </a>
+              <a href="assets/abraham-zion-resume.pdf" class="btn btn-secondary" download="Abraham-Zion-Resume.pdf">
+                <svg class="icon text-[0.95rem]" aria-hidden="true"><use href="#i-download"></use></svg>
+                Download CV
+              </a>
+              <a href="https://github.com/abrahamzion01" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                GitHub
+                <svg class="icon text-[0.8rem]" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </div>
+
+            <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted">
+              <span class="inline-flex items-center gap-2"><svg class="icon text-[0.85rem] text-accent-text" aria-hidden="true"><use href="#i-pin"></use></svg> Abuja, Nigeria · WAT</span>
+              <span class="inline-flex items-center gap-2"><svg class="icon text-[0.85rem] text-accent-text" aria-hidden="true"><use href="#i-globe"></use></svg> Remote · Hybrid · Relocation</span>
+            </div>
+          </div>
+
+          <div class="reveal relative lg:col-span-5" style="--reveal-delay: 140ms">
+            <div class="code-card">
+              <div class="flex items-center gap-3 border-b border-line bg-surface-2/70 px-4 py-3">
+                <div class="flex gap-1.5" aria-hidden="true">
+                  <span class="h-2.5 w-2.5 rounded-full bg-coral/80"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-amber/80"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-accent-text/70"></span>
+                </div>
+                <div class="mx-auto flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1 font-mono text-[9.5px] font-medium text-muted">
+                  <svg class="icon text-[0.75rem] text-accent-text" aria-hidden="true"><use href="#i-code"></use></svg>
+                  abraham.profile.ts
+                </div>
+                <span class="hidden font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-muted min-[420px]:inline">TS</span>
+              </div>
+
+              <div class="code-body" role="group" aria-label="A TypeScript-style profile of Abraham's stack and availability">
+                <div><span class="tok-key">const</span> <span class="tok-prop">abraham</span> <span class="tok-punc">=</span> <span class="tok-punc">{</span></div>
+                <div class="pl-4 sm:pl-6"><span class="tok-prop">role</span><span class="tok-punc">:</span> <span class="tok-str">"Full-Stack Developer"</span><span class="tok-punc">,</span></div>
+                <div class="pl-4 sm:pl-6"><span class="tok-prop">base</span><span class="tok-punc">:</span> <span class="tok-str">"Abuja, Nigeria"</span><span class="tok-punc">,</span></div>
+                <div class="pl-4 sm:pl-6"><span class="tok-prop">stack</span><span class="tok-punc">: {</span></div>
+                <div class="pl-8 sm:pl-12"><span class="tok-prop">frontend</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str">"Next.js"</span><span class="tok-punc">,</span> <span class="tok-str">"React"</span><span class="tok-punc">,</span> <span class="tok-str">"Tailwind"</span><span class="tok-punc">],</span></div>
+                <div class="pl-8 sm:pl-12"><span class="tok-prop">backend</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str">"Go"</span><span class="tok-punc">,</span> <span class="tok-str">"Python"</span><span class="tok-punc">,</span> <span class="tok-str">"Flask"</span><span class="tok-punc">],</span></div>
+                <div class="pl-8 sm:pl-12"><span class="tok-prop">data</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str">"SQLite"</span><span class="tok-punc">,</span> <span class="tok-str">"Vector index"</span><span class="tok-punc">],</span></div>
+                <div class="pl-8 sm:pl-12"><span class="tok-prop">ai</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str">"OpenAI"</span><span class="tok-punc">,</span> <span class="tok-str">"RAG"</span><span class="tok-punc">,</span> <span class="tok-str">"Automation"</span><span class="tok-punc">],</span></div>
+                <div class="pl-4 sm:pl-6"><span class="tok-punc">},</span></div>
+                <div class="pl-4 sm:pl-6"><span class="tok-prop">openTo</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str">"Remote"</span><span class="tok-punc">,</span> <span class="tok-str">"Relocation"</span><span class="tok-punc">],</span></div>
+                <div><span class="tok-punc">} as const;</span><span class="cursor-block" aria-hidden="true"></span></div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 border-t border-line bg-surface-2/60 px-4 py-3 font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-muted">
+                <span class="inline-flex items-center gap-2 text-ink-soft"><span class="h-1.5 w-1.5 rounded-full bg-accent-text"></span> Available for work</span>
+                <span>WAT · UTC+1</span>
+              </div>
+            </div>
+
+            <div class="float-chip -top-10 right-4" aria-hidden="true">
+              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-accent-soft font-bold text-accent-text">200</span>
+              <span class="leading-tight">API ready<br><span class="text-[9px] normal-case tracking-normal text-muted">build passing · typed end to end</span></span>
+            </div>
+            <div class="float-chip -bottom-11 -left-3" aria-hidden="true">
+              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-accent-soft text-accent-text"><svg class="icon text-[0.8rem]"><use href="#i-github"></use></svg></span>
+              <span class="leading-tight">26 public repos<br><span class="text-[9px] normal-case tracking-normal text-muted">github.com/abrahamzion01</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech ticker -->
+      <div class="ticker relative mt-16 sm:mt-20">
+        <p class="sr-only">Core technologies: Go, Python, TypeScript, JavaScript, Next.js, React, Tailwind CSS, Flask, REST APIs, OpenAI, RAG, SQLite, Docker, GitHub Actions.</p>
+        <div class="ticker-track" aria-hidden="true">
+          <div class="ticker-group">
+            <span>Go</span><span class="ticker-mark" aria-hidden="true">◆</span>
+            <span>Python</span><span class="ticker-mark" aria-hidden="true">◆</span>
+            <span>TypeScript</span><span class="ticker-mark" aria-hidden="true">◆</span>
+            <span>JavaScript</span><span class="ticker-mark" aria-hidden="true">◆</span>
+            <span>Next.js</span><span class="ticker-mark" aria-hidden="true">◆</span>
+            <span>React</span><span class="ticker-mark" aria-hidden="true">◆</span>
+            <span>Tailwind CSS</span><span class="ticker-mark" aria-hidden="true">◆</span>
+            <span>Flask</span><span class="ticker-mark" aria-hidden="true">◆</span>
+            <span>REST APIs</span><span class="ticker-mark" aria-hidden="true">◆</span>
+            <span>OpenAI</span><span class="ticker-mark" aria-hidden="true">◆</span>
+            <span>RAG</span><span class="ticker-mark" aria-hidden="true">◆</span>
+            <span>SQLite</span><span class="ticker-mark" aria-hidden="true">◆</span>
+            <span>Docker</span><span class="ticker-mark" aria-hidden="true">◆</span>
+            <span>GitHub Actions</span><span class="ticker-mark" aria-hidden="true">◆</span>
+          </div>
+          <div class="ticker-group" aria-hidden="true">
+            <span>Go</span><span class="ticker-mark">◆</span>
+            <span>Python</span><span class="ticker-mark">◆</span>
+            <span>TypeScript</span><span class="ticker-mark">◆</span>
+            <span>JavaScript</span><span class="ticker-mark">◆</span>
+            <span>Next.js</span><span class="ticker-mark">◆</span>
+            <span>React</span><span class="ticker-mark">◆</span>
+            <span>Tailwind CSS</span><span class="ticker-mark">◆</span>
+            <span>Flask</span><span class="ticker-mark">◆</span>
+            <span>REST APIs</span><span class="ticker-mark">◆</span>
+            <span>OpenAI</span><span class="ticker-mark">◆</span>
+            <span>RAG</span><span class="ticker-mark">◆</span>
+            <span>SQLite</span><span class="ticker-mark">◆</span>
+            <span>Docker</span><span class="ticker-mark">◆</span>
+            <span>GitHub Actions</span><span class="ticker-mark">◆</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Snapshot metrics -->
+      <div class="border-b border-line bg-bg/60">
+        <div class="container-shell !px-0 sm:!px-8 lg:!px-10">
+          <div class="grid grid-cols-2 md:grid-cols-4">
+            <div class="border-b border-r border-line px-5 py-7 sm:px-7 sm:py-8 md:border-b-0">
+              <span class="stat-value text-accent-text">26</span>
+              <span class="stat-label">Public repositories</span>
+              <span class="stat-note">Open source on GitHub</span>
+            </div>
+            <div class="border-b border-line px-5 py-7 sm:px-7 sm:py-8 md:border-b-0 md:border-r">
+              <span class="stat-value">~1</span>
+              <span class="stat-label">Year hands-on engineering</span>
+              <span class="stat-note">Software Developer Intern</span>
+            </div>
+            <div class="border-r border-line px-5 py-7 sm:px-7 sm:py-8">
+              <span class="stat-value">06</span>
+              <span class="stat-label">Selected projects</span>
+              <span class="stat-note">Full-stack, AI &amp; systems</span>
+            </div>
+            <div class="px-5 py-7 sm:px-7 sm:py-8">
+              <span class="stat-value">2027</span>
+              <span class="stat-label">B.Sc. expected</span>
+              <span class="stat-note">Federal University Lokoja</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         About
+         ==================================================================== -->
+    <section id="about" class="section-pad relative" aria-labelledby="about-title">
+      <div class="container-shell">
+        <div class="grid gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-16">
+          <div class="reveal lg:col-span-7">
+            <p class="eyebrow">01 — About</p>
+            <h2 id="about-title" class="section-title mt-5">
+              Backend roots.<br>
+              <span class="serif-accent">Full-stack range.</span>
+            </h2>
+
+            <div class="mt-7 space-y-5 text-[15.5px] leading-[1.8] text-ink-soft">
+              <p>
+                I'm <strong class="font-semibold text-ink">Abraham Zion</strong>, a full-stack developer based in Abuja, Nigeria. My path started in backend engineering with Go and Python, then grew into building complete products — responsive interfaces, REST APIs, data models, retrieval pipelines and deployment.
+              </p>
+              <p>
+                Through a hands-on software engineering internship at <strong class="font-semibold text-ink">Talent Nation</strong>, I've engineered web applications, built AI workflow automation that removes repetitive manual work, and collaborated the way modern remote teams do: Git branches, pull requests, code reviews and documentation that speaks for itself.
+              </p>
+              <p>
+                I care about systems that are easy to understand, hard to break and genuinely useful. Whether it's a school portal, a document assistant or an API behind the scenes, the goal is the same: make the complex feel simple for the people using it.
+              </p>
+            </div>
+
+            <div class="mt-10 grid gap-x-6 gap-y-7 sm:grid-cols-3">
+              <div class="principle">
+                <span class="principle-num">01</span>
+                <h3 class="principle-title">Clarity first</h3>
+                <p class="principle-copy">Readable code, obvious interfaces and documentation that helps the next developer move faster.</p>
+              </div>
+              <div class="principle">
+                <span class="principle-num">02</span>
+                <h3 class="principle-title">Evidence over claims</h3>
+                <p class="principle-copy">Validation, tests and structured error handling — so behaviour is predictable, not accidental.</p>
+              </div>
+              <div class="principle">
+                <span class="principle-num">03</span>
+                <h3 class="principle-title">Automate the repeatable</h3>
+                <p class="principle-copy">If a workflow is manual and predictable, I look for a reliable way to remove the friction.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="reveal lg:col-span-5" style="--reveal-delay: 140ms" aria-label="Profile summary">
+            <div class="id-card">
+              <div class="relative h-28 overflow-hidden border-b border-line bg-accent-soft sm:h-32">
+                <div class="grid-bg absolute inset-0 opacity-80" aria-hidden="true"></div>
+                <div class="absolute -right-6 -top-12 select-none font-serif text-[10rem] italic leading-none text-accent-text/15" aria-hidden="true">AZ</div>
+                <div class="absolute left-6 top-6 flex items-center gap-2 font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] text-accent-text">
+                  <span class="h-1.5 w-1.5 rounded-full bg-accent-text"></span>
+                  Developer profile
+                </div>
+                <div class="absolute bottom-5 right-6 hidden items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1.5 font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-ink-soft min-[400px]:flex">
+                  <span class="availability-dot" aria-hidden="true"></span> Open to work
+                </div>
+              </div>
+
+              <div class="px-6 pb-6 sm:px-7 sm:pb-7">
+                <div class="-mt-9 flex items-end gap-4">
+                  <div class="flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center rounded-2xl border-4 border-surface bg-accent text-2xl font-extrabold tracking-[-0.05em] text-accent-ink" style="box-shadow: 0 12px 30px -12px rgba(90, 130, 30, .55);" aria-hidden="true">AZ</div>
+                  <div class="pb-1">
+                    <p class="text-xl font-semibold tracking-[-0.03em] text-ink">Abraham Zion</p>
+                    <p class="mt-0.5 text-sm text-muted">Full-Stack Developer</p>
+                  </div>
+                </div>
+
+                <dl class="mt-6">
+                  <div class="fact-row">
+                    <dt>Based in</dt>
+                    <dd>Abuja, Nigeria · WAT (UTC+1)</dd>
+                  </div>
+                  <div class="fact-row">
+                    <dt>Experience</dt>
+                    <dd>Software Developer Intern, Talent Nation</dd>
+                  </div>
+                  <div class="fact-row">
+                    <dt>Education</dt>
+                    <dd>B.Sc. Computer Science &amp; Education, Federal University Lokoja — in progress</dd>
+                  </div>
+                  <div class="fact-row">
+                    <dt>Focus</dt>
+                    <dd>Full-stack products, REST APIs, grounded AI &amp; automation</dd>
+                  </div>
+                  <div class="fact-row">
+                    <dt>Open to</dt>
+                    <dd>Remote worldwide, hybrid, on-site &amp; relocation</dd>
+                  </div>
+                </dl>
+
+                <div class="mt-6 flex flex-wrap gap-2.5">
+                  <a href="assets/abraham-zion-resume.pdf" class="btn btn-primary !min-h-[2.6rem] !px-4 !py-2.5 !text-[13px]" download="Abraham-Zion-Resume.pdf">
+                    <svg class="icon text-[0.9rem]" aria-hidden="true"><use href="#i-download"></use></svg>
+                    Download CV
+                  </a>
+                  <a href="https://github.com/abrahamzion01" target="_blank" rel="noopener noreferrer" class="btn btn-secondary !min-h-[2.6rem] !px-4 !py-2.5 !text-[13px]">
+                    <svg class="icon icon-brand text-[0.9rem]" aria-hidden="true"><use href="#i-github"></use></svg>
+                    GitHub
+                    <span class="sr-only">(opens in a new tab)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Expertise
+         ==================================================================== -->
+    <section id="expertise" class="section-pad relative overflow-hidden border-y border-line bg-bg-soft" aria-labelledby="expertise-title">
+      <div class="grid-bg pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+      <div class="container-shell relative">
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <div class="reveal lg:col-span-7">
+            <p class="eyebrow">02 — Expertise</p>
+            <h2 id="expertise-title" class="section-title mt-5">
+              One developer, <span class="serif-accent">end to end.</span>
+            </h2>
+          </div>
+          <p class="reveal max-w-lg text-[15px] leading-[1.8] text-muted lg:col-span-5 lg:justify-self-end" style="--reveal-delay: 120ms">
+            I'm most useful when a product needs someone who can move between the interface, the API, the data and the automation that connects them — without losing the details in the handoffs.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-5 lg:grid-cols-12 lg:gap-6">
+          <!-- Full-stack -->
+          <article class="bento-card reveal lg:col-span-7">
+            <div class="flex items-start justify-between gap-4">
+              <div class="bento-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></div>
+              <span class="font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] text-muted">01 / Product</span>
+            </div>
+            <h3 class="bento-title">Full-stack product engineering</h3>
+            <p class="bento-copy max-w-xl">Responsive, accessible interfaces backed by APIs and data models that make sense. I like owning a feature from the first wireframe to the working release.</p>
+
+            <div class="mt-6 rounded-2xl border border-line bg-bg-soft/80 p-4">
+              <p class="font-mono text-[9px] font-medium uppercase tracking-[0.15em] text-muted">How I think about a feature</p>
+              <div class="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-2">
+                <span class="flow-node">Interface</span>
+                <svg class="icon flow-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                <span class="flow-node">API</span>
+                <svg class="icon flow-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                <span class="flow-node">Logic</span>
+                <svg class="icon flow-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                <span class="flow-node">Data</span>
+              </div>
+            </div>
+
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="chip">Next.js</span>
+              <span class="chip">React</span>
+              <span class="chip">TypeScript</span>
+              <span class="chip">Tailwind CSS</span>
+              <span class="chip">Flask</span>
+              <span class="chip">Jinja</span>
+            </div>
+          </article>
+
+          <!-- Backend -->
+          <article class="bento-card reveal lg:col-span-5" style="--reveal-delay: 80ms">
+            <div class="flex items-start justify-between gap-4">
+              <div class="bento-icon"><svg class="icon" aria-hidden="true"><use href="#i-server"></use></svg></div>
+              <span class="font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] text-muted">02 / Backend</span>
+            </div>
+            <h3 class="bento-title">Backend &amp; API design</h3>
+            <p class="bento-copy">Clean handlers, explicit validation and predictable error paths. I build server-side logic that other developers can reason about.</p>
+            <ul class="bento-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>RESTful API design &amp; integration</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Authentication and role-based access</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>SQLite, schema migrations &amp; structured data</span></li>
+            </ul>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="chip">Go</span>
+              <span class="chip">Python</span>
+              <span class="chip">Flask</span>
+              <span class="chip">REST</span>
+              <span class="chip">SQLite</span>
+            </div>
+          </article>
+
+          <!-- AI -->
+          <article class="bento-card reveal lg:col-span-5" style="--reveal-delay: 80ms">
+            <div class="flex items-start justify-between gap-4">
+              <div class="bento-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></div>
+              <span class="font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] text-muted">03 / AI &amp; Automation</span>
+            </div>
+            <h3 class="bento-title">AI that stays grounded</h3>
+            <p class="bento-copy">I build AI features with guardrails: retrieval before generation, deterministic fallbacks when a model is unavailable, and a human in the loop for high-stakes replies.</p>
+            <ul class="bento-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>RAG pipelines with source citations</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Embeddings, vector search &amp; TF-IDF retrieval</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Human-in-the-loop review workflows</span></li>
+            </ul>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="chip">OpenAI API</span>
+              <span class="chip">RAG</span>
+              <span class="chip">Embeddings</span>
+              <span class="chip">Python</span>
+            </div>
+          </article>
+
+          <!-- Delivery -->
+          <article class="bento-card reveal lg:col-span-7" style="--reveal-delay: 140ms">
+            <div class="flex items-start justify-between gap-4">
+              <div class="bento-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></div>
+              <span class="font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] text-muted">04 / Delivery</span>
+            </div>
+            <h3 class="bento-title">Shipping without the drama</h3>
+            <p class="bento-copy max-w-xl">Small, reviewable increments — and I leave things easier to operate than I found them: tests, docs, containers and clear handoffs.</p>
+
+            <div class="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              <div class="step-box">
+                <span class="font-mono text-[9px] font-semibold tracking-[0.14em] text-accent-text">01</span>
+                <p class="mt-1.5 text-[12.5px] font-semibold leading-tight text-ink">Plan &amp; scope</p>
+              </div>
+              <div class="step-box">
+                <span class="font-mono text-[9px] font-semibold tracking-[0.14em] text-accent-text">02</span>
+                <p class="mt-1.5 text-[12.5px] font-semibold leading-tight text-ink">Build &amp; review</p>
+              </div>
+              <div class="step-box">
+                <span class="font-mono text-[9px] font-semibold tracking-[0.14em] text-accent-text">03</span>
+                <p class="mt-1.5 text-[12.5px] font-semibold leading-tight text-ink">Test &amp; harden</p>
+              </div>
+              <div class="step-box">
+                <span class="font-mono text-[9px] font-semibold tracking-[0.14em] text-accent-text">04</span>
+                <p class="mt-1.5 text-[12.5px] font-semibold leading-tight text-ink">Container &amp; ship</p>
+              </div>
+            </div>
+
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="chip">Docker</span>
+              <span class="chip">GitHub Actions</span>
+              <span class="chip">Pytest</span>
+              <span class="chip">Gunicorn</span>
+              <span class="chip">Git &amp; PRs</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Projects
+         ==================================================================== -->
+    <section id="projects" class="section-pad relative" aria-labelledby="projects-title">
+      <div class="container-shell">
+        <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+          <div class="reveal max-w-2xl">
+            <p class="eyebrow">03 — Selected work</p>
+            <h2 id="projects-title" class="section-title mt-5">
+              Systems built <span class="serif-accent">to be used.</span>
+            </h2>
+            <p class="mt-5 max-w-xl text-[15px] leading-[1.8] text-muted">
+              Six projects across full-stack products, grounded AI and clean front ends. Each one links to real source code — open a case study for the problem, the build and the details.
+            </p>
+          </div>
+
+          <div class="reveal" style="--reveal-delay: 100ms">
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by discipline">
+              <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All work <span class="filter-count">6</span></button>
+              <button type="button" class="filter-btn" data-filter="fullstack" aria-pressed="false">Full-stack <span class="filter-count">2</span></button>
+              <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; automation <span class="filter-count">2</span></button>
+              <button type="button" class="filter-btn" data-filter="frontend" aria-pressed="false">Frontend <span class="filter-count">2</span></button>
+              <button type="button" class="filter-btn" data-filter="backend" aria-pressed="false">Backend &amp; CLI <span class="filter-count">3</span></button>
+            </div>
+            <p class="mt-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted" aria-live="polite">Showing <span id="project-count">6 projects</span></p>
+          </div>
+        </div>
+
+        <div id="project-grid" class="mt-11 grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
+
+          <!-- 01 · Knowledge Assistant (featured, wide) -->
+          <article class="project-card project-card--wide reveal lg:col-span-2" data-project-card data-categories="fullstack ai" data-project="knowledge-assistant" aria-labelledby="project-knowledge-title">
+            <div class="grid lg:grid-cols-12">
+              <div class="project-stage dots-bg lg:col-span-5" aria-hidden="true">
+                <div class="absolute -right-12 -top-12 h-48 w-48 rounded-full bg-accent/25 blur-3xl"></div>
+                <div class="absolute -bottom-16 -left-10 h-44 w-44 rounded-full bg-cyan/15 blur-3xl"></div>
+                <span class="preview-label">Interface preview</span>
+
+                <div class="mock-window w-full max-w-[24rem]">
+                  <div class="mock-bar">
+                    <span class="flex gap-1.5"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span></span>
+                    <span class="mx-auto flex items-center gap-1 rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-[8px] text-muted">
+                      <svg class="icon h-2.5 w-2.5"><use href="#i-lock"></use></svg> knowledge-assistant.local
+                    </span>
+                    <span class="font-mono text-[8px] font-semibold uppercase tracking-[0.1em] text-muted">RAG</span>
+                  </div>
+                  <div class="grid min-h-[13.5rem] grid-cols-[4.7rem_minmax(0,1fr)] sm:grid-cols-[5.8rem_minmax(0,1fr)]">
+                    <aside class="border-r border-line bg-surface-2/70 p-2.5">
+                      <p class="font-mono text-[7.5px] font-medium uppercase tracking-[0.14em] text-muted">Documents</p>
+                      <div class="mt-2 space-y-1.5">
+                        <div class="flex items-center gap-1.5 rounded-lg bg-accent-soft px-1.5 py-1.5 text-[8.5px] font-semibold text-accent-text">
+                          <span class="rounded bg-coral/15 px-1 py-0.5 font-mono text-[6.5px] font-bold text-coral-ink">PDF</span> policy.pdf
+                        </div>
+                        <div class="flex items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-[8.5px] text-ink-soft">
+                          <span class="rounded bg-cyan/15 px-1 py-0.5 font-mono text-[6.5px] font-bold text-cyan-ink">DOC</span> guide.docx
+                        </div>
+                        <div class="flex items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-[8.5px] text-ink-soft">
+                          <span class="rounded bg-violet/15 px-1 py-0.5 font-mono text-[6.5px] font-bold text-violet-ink">MD</span> notes.md
+                        </div>
+                      </div>
+                      <div class="mt-5 rounded-lg border border-dashed border-line-strong px-1.5 py-2 text-center font-mono text-[7.5px] text-muted">+ Upload</div>
+                    </aside>
+                    <div class="flex flex-col justify-between gap-3 bg-surface p-3">
+                      <div class="space-y-2.5">
+                        <div class="ml-auto w-fit max-w-[90%] rounded-2xl rounded-br-md bg-ink px-2.5 py-1.5 text-[9px] font-medium leading-snug text-bg">What is our refund window?</div>
+                        <div class="flex gap-1.5">
+                          <span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-md bg-accent text-[7px] font-extrabold text-accent-ink">AZ</span>
+                          <div class="rounded-2xl rounded-tl-md border border-line bg-surface-2 px-2.5 py-2 text-[9px] leading-relaxed text-ink-soft">
+                            Refunds are available within <strong class="font-semibold text-ink">14 days</strong> of purchase, provided the seat hasn't been used.
+                            <span class="ml-0.5 inline-block h-2.5 w-1 translate-y-0.5 bg-accent-text motion-safe:animate-pulse"></span>
+                            <div class="mt-2 flex flex-wrap gap-1">
+                              <span class="rounded-md border border-line bg-surface px-1.5 py-0.5 font-mono text-[7px] text-muted">[1] policy.pdf · 0.91</span>
+                              <span class="rounded-md border border-line bg-surface px-1.5 py-0.5 font-mono text-[7px] text-muted">[2] guide.docx · 0.84</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex items-center justify-between gap-2 rounded-xl border border-line bg-bg-soft px-2.5 py-1.5 text-[8.5px] text-muted">
+                        <span>Ask your documents…</span>
+                        <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded-md bg-accent text-accent-ink"><svg class="icon h-2.5 w-2.5"><use href="#i-send"></use></svg></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col p-6 sm:p-8 lg:col-span-7 lg:p-9 xl:p-10">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <span class="project-meta">01 · Full-stack AI</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="chip chip-accent">Featured</span>
+                    <span class="chip">Next.js + OpenAI</span>
+                  </div>
+                </div>
+
+                <h3 id="project-knowledge-title" class="project-title sm:text-[2.1rem]">Knowledge Assistant</h3>
+                <p class="project-copy max-w-2xl text-[15px]">
+                  A retrieval-augmented research assistant that turns PDFs, Word files and Markdown notes into a private, citable knowledge base. Upload documents, ask a question in plain language, and get a streamed answer with the exact sources behind it.
                 </p>
 
-                 <p>
-                    I am passionate about software development and enjoy
-                    building solutions to real-world problems.
-                 </p>
+                <ul class="project-points mt-6 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Ingests PDF, DOCX, TXT and MD files through three Next.js API routes</span></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Embeds chunks and retrieves context with cosine similarity</span></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Streams grounded answers with source citations and relevance scores</span></li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Persists a local vector index and manages documents from a clean sidebar</span></li>
+                </ul>
 
-                </section>
-                <section id="skills">
-                    <h2>Skills</h2>
-                    <ul>
-                        <li>HTML</li>
-                        <li>CSS</li>
-                        <li>JavaScript</li>
-                        <li>Python</li>
-                        <li>Backend Development</li>
-                        <li>Flask</li>
-                        <li>SQL</li>
-                        <li>Git</li>
-                        <li>Github</li>
-                    </ul>
-                </section>
-                <section id="projects">
-                <h2>My Projects</h2>
-                <p>Here are some of the projects I have worked on.</p>
+                <div class="mt-6 flex flex-wrap gap-2">
+                  <span class="chip">Next.js</span>
+                  <span class="chip">TypeScript</span>
+                  <span class="chip">Tailwind CSS</span>
+                  <span class="chip">OpenAI API</span>
+                  <span class="chip">RAG</span>
+                  <span class="chip">Node.js</span>
+                </div>
 
-                <div class="project-container">
+                <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-8">
+                  <button type="button" class="project-link" data-case-study="knowledge-assistant" aria-haspopup="dialog">
+                    Read case study
+                    <svg class="icon text-[0.85rem]" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                  </button>
+                  <a class="source-link" href="https://github.com/abrahamzion01/knowledge-assistant" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon icon-brand text-[0.95rem]" aria-hidden="true"><use href="#i-github"></use></svg>
+                    View source
+                    <svg class="icon text-[0.72rem]" aria-hidden="true"><use href="#i-external"></use></svg>
+                    <span class="sr-only">(opens in a new tab)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
 
-                    <div class="project-card">
-                        <h3>ZAIEON Schools</h3>
-                        <p>A school management system designed to simplify academic administration.</p>
+          <!-- 02 · ZAIEON Schools -->
+          <article class="project-card reveal" data-project-card data-categories="fullstack backend" data-project="zaieon-schools" aria-labelledby="project-zaieon-title">
+            <div class="project-stage dots-bg" aria-hidden="true">
+              <div class="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-violet/20 blur-3xl"></div>
+              <div class="absolute -bottom-14 -left-10 h-40 w-40 rounded-full bg-accent/20 blur-3xl"></div>
+              <span class="preview-label">Interface preview</span>
+
+              <div class="mock-window w-full max-w-[23rem]">
+                <div class="mock-bar">
+                  <span class="flex gap-1.5"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span></span>
+                  <span class="mx-auto font-mono text-[8px] text-muted">zaieon-schools · term report</span>
+                  <span class="rounded bg-coral/15 px-1.5 py-0.5 font-mono text-[7px] font-bold text-coral-ink">FLASK</span>
+                </div>
+                <div class="bg-surface p-3.5">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="text-[11px] font-bold tracking-[-0.01em] text-ink">Second term report</p>
+                      <p class="mt-0.5 font-mono text-[8px] text-muted">JSS 2A · 2025 / 2026</p>
                     </div>
+                    <span class="rounded-full bg-accent-soft px-2 py-0.5 font-mono text-[7.5px] font-semibold uppercase tracking-[0.08em] text-accent-text">Published</span>
+                  </div>
 
-                    <div class="project-card">
-                        <h3>CampusHelp</h3>
-                        <p>A campus support ticket management system for students and staff.</p>
+                  <div class="mt-3.5 space-y-2.5">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-[4.7rem] shrink-0 text-[9px] text-ink-soft">Mathematics</span>
+                      <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2"><div class="h-full w-[86%] rounded-full bg-violet"></div></div>
+                      <span class="w-6 text-right font-mono text-[8.5px] font-bold text-ink">A1</span>
                     </div>
-
-                    <div class="project-card">
-                        <h3>Snake Game</h3>
-                        <p>A classic snake game built with HTML, CSS and JavaScript.</p>
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-[4.7rem] shrink-0 text-[9px] text-ink-soft">English</span>
+                      <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2"><div class="h-full w-[78%] rounded-full bg-cyan"></div></div>
+                      <span class="w-6 text-right font-mono text-[8.5px] font-bold text-ink">B2</span>
                     </div>
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-[4.7rem] shrink-0 text-[9px] text-ink-soft">Basic Science</span>
+                      <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2"><div class="h-full w-[81%] rounded-full bg-amber"></div></div>
+                      <span class="w-6 text-right font-mono text-[8.5px] font-bold text-ink">B2</span>
+                    </div>
+                  </div>
 
-                    <div class="project-card">
-                        <h3>Weather App</h3>
-                        <p>A weather application that displays weather information using JavaScript.</p>
+                  <div class="mt-3.5 grid grid-cols-3 gap-1.5 text-center">
+                    <div class="rounded-lg border border-line bg-surface-2/60 px-1 py-2">
+                      <p class="font-mono text-[6.5px] uppercase tracking-[0.1em] text-muted">Average</p>
+                      <p class="mt-0.5 text-[11px] font-bold text-ink">84.3%</p>
+                    </div>
+                    <div class="rounded-lg border border-line bg-surface-2/60 px-1 py-2">
+                      <p class="font-mono text-[6.5px] uppercase tracking-[0.1em] text-muted">Attendance</p>
+                      <p class="mt-0.5 text-[11px] font-bold text-ink">96%</p>
+                    </div>
+                    <div class="rounded-lg border border-line bg-surface-2/60 px-1 py-2">
+                      <p class="font-mono text-[6.5px] uppercase tracking-[0.1em] text-muted">Position</p>
+                      <p class="mt-0.5 text-[11px] font-bold text-ink">2nd</p>
+                    </div>
+                  </div>
+
+                  <div class="mt-2.5 flex items-center justify-between rounded-lg bg-accent-soft px-2.5 py-2 text-[8.5px] font-semibold text-accent-text">
+                    <span>Fees cleared · Term 2</span>
+                    <svg class="icon h-3 w-3"><use href="#i-check"></use></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-1 flex-col p-6 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="project-meta">02 · Full-stack platform</span>
+                <span class="chip">Flask + SQLite</span>
+              </div>
+              <h3 id="project-zaieon-title" class="project-title">ZAIEON Schools</h3>
+              <p class="project-copy">
+                A school management platform covering the full academic day: enrollment, results and report cards, attendance, fees and announcements — with role-based portals for administrators, teachers, students and parents.
+              </p>
+              <ul class="project-points">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Four authenticated portals with role-scoped access</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Dockerised Gunicorn deployment with health check &amp; persistent SQLite volume</span></li>
+              </ul>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">Python</span>
+                <span class="chip">Flask</span>
+                <span class="chip">SQLite</span>
+                <span class="chip">Jinja</span>
+                <span class="chip">Gunicorn</span>
+                <span class="chip">Docker</span>
+                <span class="chip">Pytest</span>
+              </div>
+              <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-7">
+                <button type="button" class="project-link" data-case-study="zaieon-schools" aria-haspopup="dialog">
+                  Read case study
+                  <svg class="icon text-[0.85rem]" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                </button>
+                <a class="source-link" href="https://github.com/abrahamzion01/zaieon-schools" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon icon-brand text-[0.95rem]" aria-hidden="true"><use href="#i-github"></use></svg>
+                  View source
+                  <svg class="icon text-[0.72rem]" aria-hidden="true"><use href="#i-external"></use></svg>
+                  <span class="sr-only">(opens in a new tab)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 · Support Automation Tool -->
+          <article class="project-card reveal" style="--reveal-delay: 80ms" data-project-card data-categories="ai backend" data-project="support-automation-tool" aria-labelledby="project-support-title">
+            <div class="project-stage dots-bg" aria-hidden="true">
+              <div class="absolute -right-12 -top-12 h-44 w-44 rounded-full bg-cyan/20 blur-3xl"></div>
+              <div class="absolute -bottom-14 -left-8 h-40 w-40 rounded-full bg-accent/20 blur-3xl"></div>
+              <span class="preview-label">Flow preview</span>
+
+              <div class="mock-window w-full max-w-[23rem]">
+                <div class="mock-bar">
+                  <span class="flex gap-1.5"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span></span>
+                  <span class="mx-auto font-mono text-[8px] text-muted">support_automation · pipeline</span>
+                  <span class="rounded bg-amber/15 px-1.5 py-0.5 font-mono text-[7px] font-bold text-amber-ink">PY</span>
+                </div>
+                <div class="bg-surface p-3.5">
+                  <div class="flex items-center gap-2">
+                    <div class="min-w-0 flex-1 rounded-xl border border-line bg-surface-2 px-2.5 py-2">
+                      <p class="font-mono text-[6.5px] font-medium uppercase tracking-[0.11em] text-muted">Incoming</p>
+                      <p class="mt-0.5 truncate text-[9px] font-semibold text-ink">"Charged twice"</p>
+                    </div>
+                    <svg class="icon h-3.5 w-3.5 shrink-0 text-muted"><use href="#i-arrow-right"></use></svg>
+                    <div class="min-w-0 flex-1 rounded-xl border border-accent-text/30 bg-accent-soft px-2.5 py-2">
+                      <p class="font-mono text-[6.5px] font-medium uppercase tracking-[0.11em] text-accent-text">Router · 0.92</p>
+                      <p class="mt-0.5 truncate text-[9px] font-semibold text-ink">Billing support</p>
+                    </div>
+                  </div>
+                  <div class="my-2 flex justify-center"><svg class="icon h-3.5 w-3.5 text-muted"><use href="#i-arrow-down"></use></svg></div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div class="rounded-xl border border-line bg-surface-2 px-2.5 py-2">
+                      <p class="font-mono text-[6.5px] font-medium uppercase tracking-[0.11em] text-cyan-ink">Retrieve</p>
+                      <p class="mt-0.5 text-[8.5px] leading-snug text-ink-soft">TF-IDF search · KB article matched</p>
+                    </div>
+                    <div class="rounded-xl border border-line bg-surface-2 px-2.5 py-2">
+                      <p class="font-mono text-[6.5px] font-medium uppercase tracking-[0.11em] text-violet-ink">Draft</p>
+                      <p class="mt-0.5 text-[8.5px] leading-snug text-ink-soft">Grounded reply + citations</p>
+                    </div>
+                  </div>
+                  <div class="mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-ink px-3 py-2 text-bg">
+                    <div class="min-w-0">
+                      <p class="font-mono text-[6.5px] font-medium uppercase tracking-[0.11em] opacity-70">Human review</p>
+                      <p class="mt-0.5 truncate text-[9px] font-semibold">Ready for approval</p>
+                    </div>
+                    <div class="flex shrink-0 gap-1">
+                      <span class="rounded-md bg-accent px-1.5 py-1 font-mono text-[7px] font-bold text-accent-ink">Approve</span>
+                      <span class="rounded-md border border-bg/25 px-1.5 py-1 font-mono text-[7px]">Edit</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-1 flex-col p-6 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="project-meta">03 · Backend AI</span>
+                <span class="chip">Python + OpenAI</span>
+              </div>
+              <h3 id="project-support-title" class="project-title">Support Automation Tool</h3>
+              <p class="project-copy">
+                A human-in-the-loop support assistant that routes each message, classifies requests with explainable confidence, retrieves company knowledge and drafts a grounded reply for a person to approve, edit or reject.
+              </p>
+              <ul class="project-points">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Deterministic offline fallback when OpenAI is unavailable</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Rejects weak retrieval matches; unit, mocked-AI &amp; E2E tests in CI</span></li>
+              </ul>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">Python</span>
+                <span class="chip">OpenAI API</span>
+                <span class="chip">TF-IDF</span>
+                <span class="chip">Pytest</span>
+                <span class="chip">GitHub Actions</span>
+              </div>
+              <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-7">
+                <button type="button" class="project-link" data-case-study="support-automation-tool" aria-haspopup="dialog">
+                  Read case study
+                  <svg class="icon text-[0.85rem]" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                </button>
+                <a class="source-link" href="https://github.com/abrahamzion01/support-automation-tool" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon icon-brand text-[0.95rem]" aria-hidden="true"><use href="#i-github"></use></svg>
+                  View source
+                  <svg class="icon text-[0.72rem]" aria-hidden="true"><use href="#i-external"></use></svg>
+                  <span class="sr-only">(opens in a new tab)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 · SkyCast Weather -->
+          <article class="project-card reveal" data-project-card data-categories="frontend" data-project="skycast-weather" aria-labelledby="project-skycast-title">
+            <div class="project-stage dots-bg" aria-hidden="true">
+              <div class="absolute -right-12 -top-12 h-48 w-48 rounded-full bg-cyan/25 blur-3xl"></div>
+              <div class="absolute -bottom-14 -left-10 h-40 w-40 rounded-full bg-amber/20 blur-3xl"></div>
+              <span class="preview-label">Interface preview</span>
+
+              <div class="mock-window w-full max-w-[23rem]">
+                <div class="mock-bar">
+                  <span class="flex gap-1.5"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span></span>
+                  <span class="mx-auto font-mono text-[8px] text-muted">skycast · weather dashboard</span>
+                  <span class="rounded bg-cyan/15 px-1.5 py-0.5 font-mono text-[7px] font-bold text-cyan-ink">JS</span>
+                </div>
+                <div class="bg-gradient-to-br from-cyan/15 via-surface to-accent/10 p-3.5">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-1 font-mono text-[7.5px] font-medium uppercase tracking-[0.13em] text-muted">
+                        <svg class="icon h-2.5 w-2.5 text-cyan"><use href="#i-pin"></use></svg> Abuja, Nigeria
+                      </div>
+                      <div class="mt-1.5 flex items-end gap-2.5">
+                        <span class="text-[2.7rem] font-semibold leading-none tracking-[-0.06em] text-ink">31°</span>
+                        <div class="pb-0.5">
+                          <p class="text-[10px] font-semibold text-ink">Partly cloudy</p>
+                          <p class="mt-0.5 font-mono text-[7.5px] text-muted">H 34° · L 24° · UV 9</p>
                         </div>
+                      </div>
+                    </div>
+                    <div class="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-amber/15 text-amber">
+                      <svg class="icon h-8 w-8"><use href="#i-sun"></use></svg>
+                      <svg class="icon absolute -bottom-1 -right-1 h-6 w-6 text-ink-soft"><use href="#i-cloud"></use></svg>
+                    </div>
+                  </div>
 
-                        </div>
-                </section>
-                <section id="contact">
-    <h2>Contact Me</h2>
-    <p>Interested in working together or discussing a project? Get in touch.</p>
+                  <div class="mt-3.5 grid grid-cols-5 gap-1.5 rounded-xl border border-line bg-surface/80 p-2">
+                    <div class="text-center">
+                      <p class="font-mono text-[7px] font-medium uppercase tracking-[0.1em] text-muted">Mon</p>
+                      <svg class="icon mx-auto my-1.5 h-4 w-4 text-amber"><use href="#i-sun"></use></svg>
+                      <p class="text-[9px] font-bold text-ink">32°</p>
+                    </div>
+                    <div class="text-center">
+                      <p class="font-mono text-[7px] font-medium uppercase tracking-[0.1em] text-muted">Tue</p>
+                      <svg class="icon mx-auto my-1.5 h-4 w-4 text-ink-soft"><use href="#i-cloud"></use></svg>
+                      <p class="text-[9px] font-bold text-ink">30°</p>
+                    </div>
+                    <div class="text-center">
+                      <p class="font-mono text-[7px] font-medium uppercase tracking-[0.1em] text-muted">Wed</p>
+                      <svg class="icon mx-auto my-1.5 h-4 w-4 text-cyan"><use href="#i-cloud-rain"></use></svg>
+                      <p class="text-[9px] font-bold text-ink">28°</p>
+                    </div>
+                    <div class="text-center">
+                      <p class="font-mono text-[7px] font-medium uppercase tracking-[0.1em] text-muted">Thu</p>
+                      <svg class="icon mx-auto my-1.5 h-4 w-4 text-amber"><use href="#i-sun"></use></svg>
+                      <p class="text-[9px] font-bold text-ink">31°</p>
+                    </div>
+                    <div class="text-center">
+                      <p class="font-mono text-[7px] font-medium uppercase tracking-[0.1em] text-muted">Fri</p>
+                      <svg class="icon mx-auto my-1.5 h-4 w-4 text-amber"><use href="#i-sun"></use></svg>
+                      <p class="text-[9px] font-bold text-ink">33°</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-    <form id="contact-form">
-        <input type="text" id="name" placeholder="Your Name" required>
+            <div class="flex flex-1 flex-col p-6 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="project-meta">04 · Frontend</span>
+                <span class="chip">Vanilla JS</span>
+              </div>
+              <h3 id="project-skycast-title" class="project-title">SkyCast Weather</h3>
+              <p class="project-copy">
+                A responsive, dependency-free weather dashboard powered by Open-Meteo. Search any city or use your current location to see conditions, a five-day forecast, sunrise and sunset, UV index and practical weather tips.
+              </p>
+              <ul class="project-points">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>City geocoding and browser geolocation support</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>No API keys, no backend — starts on Abuja by default</span></li>
+              </ul>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">HTML5</span>
+                <span class="chip">CSS3</span>
+                <span class="chip">JavaScript</span>
+                <span class="chip">Open-Meteo API</span>
+                <span class="chip">Geolocation</span>
+              </div>
+              <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-7">
+                <button type="button" class="project-link" data-case-study="skycast-weather" aria-haspopup="dialog">
+                  Read case study
+                  <svg class="icon text-[0.85rem]" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                </button>
+                <a class="source-link" href="https://github.com/abrahamzion01/weather_app" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon icon-brand text-[0.95rem]" aria-hidden="true"><use href="#i-github"></use></svg>
+                  View source
+                  <svg class="icon text-[0.72rem]" aria-hidden="true"><use href="#i-external"></use></svg>
+                  <span class="sr-only">(opens in a new tab)</span>
+                </a>
+              </div>
+            </div>
+          </article>
 
-        <input type="email" id="email" placeholder="Your Email" required>
+          <!-- 05 · Snake Game -->
+          <article class="project-card reveal" style="--reveal-delay: 80ms" data-project-card data-categories="frontend" data-project="snake-game" aria-labelledby="project-snake-title">
+            <div class="project-stage theme-dark dots-bg !bg-bg" aria-hidden="true">
+              <span class="preview-label">Game preview</span>
+              <div class="flex items-center justify-center gap-4">
+                <div class="snake-board">
+                  <span class="snake-seg" style="left: 36px; top: 54px;"></span>
+                  <span class="snake-seg" style="left: 54px; top: 54px;"></span>
+                  <span class="snake-seg" style="left: 72px; top: 54px;"></span>
+                  <span class="snake-seg" style="left: 90px; top: 54px;"></span>
+                  <span class="snake-seg" style="left: 90px; top: 72px;"></span>
+                  <span class="snake-seg is-head" style="left: 90px; top: 90px;"></span>
+                  <span class="snake-food" style="left: 144px; top: 36px;"></span>
+                </div>
+                <div class="w-[4.7rem] shrink-0 space-y-2">
+                  <div>
+                    <p class="font-mono text-[7.5px] font-medium uppercase tracking-[0.14em] text-muted">Score</p>
+                    <p class="mt-0.5 font-mono text-xl font-bold leading-none text-accent-text">120</p>
+                  </div>
+                  <div class="rounded-lg border border-line bg-surface px-2.5 py-2">
+                    <p class="font-mono text-[6.5px] font-medium uppercase tracking-[0.12em] text-muted">Best · saved</p>
+                    <p class="mt-0.5 text-[12px] font-bold text-ink">240</p>
+                  </div>
+                  <div class="flex items-center gap-1.5 font-mono text-[7px] uppercase tracking-[0.08em] text-muted">
+                    <span class="h-1.5 w-1.5 rounded-full bg-accent-text"></span> Canvas API
+                  </div>
+                </div>
+              </div>
+            </div>
 
-        <textarea id="message" placeholder="Your Message" required></textarea>
+            <div class="flex flex-1 flex-col p-6 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="project-meta">05 · Frontend game</span>
+                <span class="chip">HTML5 Canvas</span>
+              </div>
+              <h3 id="project-snake-title" class="project-title">Snake Game</h3>
+              <p class="project-copy">
+                A crisp, canvas-rendered take on the classic Snake game. Arrow keys or WASD steer the snake, every meal raises the score and speed, and the best run is saved locally so there's always a score to beat.
+              </p>
+              <ul class="project-points">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Collision detection, pause/resume, restart and speed ramp</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Persistent high score with Local Storage</span></li>
+              </ul>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">HTML5 Canvas</span>
+                <span class="chip">CSS3</span>
+                <span class="chip">JavaScript</span>
+                <span class="chip">Local Storage</span>
+              </div>
+              <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-7">
+                <button type="button" class="project-link" data-case-study="snake-game" aria-haspopup="dialog">
+                  Read case study
+                  <svg class="icon text-[0.85rem]" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                </button>
+                <a class="source-link" href="https://github.com/abrahamzion01/snake-game-" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon icon-brand text-[0.95rem]" aria-hidden="true"><use href="#i-github"></use></svg>
+                  View source
+                  <svg class="icon text-[0.72rem]" aria-hidden="true"><use href="#i-external"></use></svg>
+                  <span class="sr-only">(opens in a new tab)</span>
+                </a>
+              </div>
+            </div>
+          </article>
 
-        <button type="submit">Send Message</button>
-    </form>
-</section>
+          <!-- 06 · ASCII Art (Go CLI) -->
+          <article class="project-card reveal" data-project-card data-categories="backend" data-project="ascii-art" aria-labelledby="project-ascii-title">
+            <div class="project-stage theme-dark dots-bg !bg-bg" aria-hidden="true">
+              <div class="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-accent/15 blur-3xl"></div>
+              <span class="preview-label">Terminal preview</span>
 
-        </main>
-        <footer>
-    <p>&copy; 2026 Abraham Zion. All rights reserved.</p>
-    <p>Built with HTML, CSS and JavaScript.</p>
-</footer>
+              <div class="mock-window w-full max-w-[23rem]">
+                <div class="mock-bar">
+                  <span class="flex gap-1.5"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span></span>
+                  <span class="mx-auto flex items-center gap-1.5 font-mono text-[8px] text-muted"><svg class="icon h-2.5 w-2.5"><use href="#i-terminal"></use></svg> ascii-art — zsh</span>
+                  <span class="rounded bg-cyan/15 px-1.5 py-0.5 font-mono text-[7px] font-bold text-cyan-ink">GO</span>
+                </div>
+                <div class="bg-code px-4 py-3.5 font-mono text-[9px]">
+                  <p class="text-muted"><span class="text-accent-text">$</span> go run . --banner shadow "AZ"</p>
+                  <pre class="ascii-art mt-3"> █████╗ ███████╗
+██╔══██╗╚══███╔╝
+███████║  ███╔╝ 
+██╔══██║ ███╔╝  
+██║  ██║███████╗
+╚═╝  ╚═╝╚══════╝</pre>
+                  <p class="mt-3 text-muted"><span class="text-accent-text">→</span> rendered to stdout <span class="ml-1 inline-block h-2.5 w-1 translate-y-0.5 bg-accent-text motion-safe:animate-pulse"></span></p>
+                </div>
+              </div>
+            </div>
 
-    <script src="script.js"></script>
-    </body>
-    
+            <div class="flex flex-1 flex-col p-6 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="project-meta">06 · Go CLI</span>
+                <span class="chip">Zero dependencies</span>
+              </div>
+              <h3 id="project-ascii-title" class="project-title">ASCII Art Generator</h3>
+              <p class="project-copy">
+                A command-line tool written in Go that turns plain text into large banner art. Pick a banner style, pass your text, and the program maps every character into multi-line glyphs ready for the terminal.
+              </p>
+              <ul class="project-points">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Three built-in banner styles: standard, shadow and thinkertoy</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Handles banner loading, glyph lookup and formatted stdout output</span></li>
+              </ul>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">Go</span>
+                <span class="chip">CLI</span>
+                <span class="chip">File I/O</span>
+                <span class="chip">String processing</span>
+              </div>
+              <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-7">
+                <button type="button" class="project-link" data-case-study="ascii-art" aria-haspopup="dialog">
+                  Read case study
+                  <svg class="icon text-[0.85rem]" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                </button>
+                <a class="source-link" href="https://github.com/abrahamzion01/ascii-art" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon icon-brand text-[0.95rem]" aria-hidden="true"><use href="#i-github"></use></svg>
+                  View source
+                  <svg class="icon text-[0.72rem]" aria-hidden="true"><use href="#i-external"></use></svg>
+                  <span class="sr-only">(opens in a new tab)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Open slot / placeholder tile -->
+          <article class="placeholder-card reveal" style="--reveal-delay: 80ms" data-project-card data-categories="cta" data-cta aria-labelledby="project-next-title">
+            <div class="dots-bg pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div>
+            <div class="relative flex items-center justify-between gap-4">
+              <span class="font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] text-muted">Next slot · Your project</span>
+              <span class="plus-icon flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-accent-text">
+                <svg class="icon text-[1.05rem]" aria-hidden="true"><use href="#i-plus"></use></svg>
+              </span>
+            </div>
+
+            <div class="relative mt-10">
+              <p class="font-serif text-5xl italic leading-none text-accent-text" aria-hidden="true">07</p>
+              <h3 id="project-next-title" class="mt-4 text-2xl font-semibold tracking-[-0.03em] sm:text-[1.7rem]">
+                Something useful,<br>built properly.
+              </h3>
+              <p class="mt-3.5 max-w-sm text-sm leading-relaxed text-muted">
+                This slot is reserved for the next product worth building. I'm open to full-stack roles and ambitious projects where clean engineering matters — tell me what you're solving.
+              </p>
+            </div>
+
+            <a href="#contact" class="project-link relative mt-auto self-start pt-8">
+              Start a conversation
+              <svg class="icon text-[0.85rem]" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+          </article>
+        </div>
+
+        <div class="mt-9 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center">
+          <p>Want the full picture? The rest of my public work lives on GitHub.</p>
+          <a class="source-link" href="https://github.com/abrahamzion01?tab=repositories" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-brand text-[0.95rem]" aria-hidden="true"><use href="#i-github"></use></svg>
+            Browse all 26 repositories
+            <svg class="icon text-[0.72rem]" aria-hidden="true"><use href="#i-external"></use></svg>
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Experience & education
+         ==================================================================== -->
+    <section id="experience" class="section-pad relative overflow-hidden border-y border-line bg-bg-soft" aria-labelledby="experience-title">
+      <div class="grid-bg pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+      <div class="container-shell relative">
+        <div class="grid gap-12 lg:grid-cols-12 lg:gap-14">
+          <div class="reveal lg:col-span-7">
+            <p class="eyebrow">04 — Experience &amp; education</p>
+            <h2 id="experience-title" class="section-title mt-5">
+              Learning by <span class="serif-accent">shipping.</span>
+            </h2>
+            <p class="mt-5 max-w-xl text-[15px] leading-[1.8] text-muted">
+              A mix of real product work and a computer science foundation — each one sharpening how I design, build and communicate.
+            </p>
+
+            <ol class="timeline mt-11">
+              <li class="timeline-item">
+                <div class="timeline-card">
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <span class="font-mono text-[9.5px] font-medium uppercase tracking-[0.15em] text-accent-text">Professional experience</span>
+                    <span class="chip !normal-case !tracking-normal">~1 year hands-on</span>
+                  </div>
+                  <h3 class="mt-4 text-xl font-semibold tracking-[-0.025em] text-ink sm:text-[1.35rem]">Software Developer Intern</h3>
+                  <p class="mt-1 text-sm font-medium text-ink-soft">Talent Nation <span class="mx-1.5 text-line-strong">·</span> Abuja, Nigeria</p>
+
+                  <ul class="timeline-bullets">
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Engineered full-lifecycle backend and web applications in Go and Python with modular architecture, validation and structured error handling.</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Designed AI workflow automation tools that replaced repetitive administrative and technical tasks, cutting manual overhead.</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Applied algorithmic problem solving and systematic debugging to isolate bottlenecks and keep application behaviour predictable.</span></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Collaborated through Git and GitHub branching, pull requests, code reviews and technical documentation built for async, global teams.</span></li>
+                  </ul>
+
+                  <div class="mt-5 flex flex-wrap gap-2">
+                    <span class="chip">Go</span>
+                    <span class="chip">Python</span>
+                    <span class="chip">AI automation</span>
+                    <span class="chip">Git &amp; GitHub</span>
+                  </div>
+                </div>
+              </li>
+
+              <li class="timeline-item">
+                <div class="timeline-card">
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <span class="font-mono text-[9.5px] font-medium uppercase tracking-[0.15em] text-accent-text">Education</span>
+                    <span class="chip !normal-case !tracking-normal">In progress · Expected 2027</span>
+                  </div>
+                  <h3 class="mt-4 text-xl font-semibold tracking-[-0.025em] text-ink sm:text-[1.35rem]">B.Sc. Computer Science and Education</h3>
+                  <p class="mt-1 text-sm font-medium text-ink-soft">Federal University Lokoja <span class="mx-1.5 text-line-strong">·</span> Lokoja, Nigeria</p>
+                  <p class="mt-4 text-sm leading-relaxed text-muted">
+                    Building a strong foundation in algorithms, data structures and computing theory while developing the structured communication that makes technical work easier to share.
+                  </p>
+                  <div class="mt-5 flex flex-wrap gap-2">
+                    <span class="chip">Algorithms</span>
+                    <span class="chip">Data structures</span>
+                    <span class="chip">Computing theory</span>
+                    <span class="chip">Technical communication</span>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <aside class="reveal lg:col-span-5" style="--reveal-delay: 140ms" aria-label="Working style">
+            <div class="surface-card p-6 sm:p-8 lg:sticky lg:top-28">
+              <div class="flex items-center gap-3">
+                <div class="bento-icon !h-10 !w-10 !rounded-xl"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg></div>
+                <div>
+                  <p class="font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] text-muted">Working style</p>
+                  <h3 class="mt-0.5 text-lg font-semibold tracking-[-0.02em] text-ink">My engineering defaults</h3>
+                </div>
+              </div>
+
+              <div class="mt-7">
+                <div class="work-default">
+                  <span class="work-num">01</span>
+                  <div>
+                    <h4 class="text-sm font-semibold text-ink">Scope before code</h4>
+                    <p class="mt-1 text-[13px] leading-relaxed text-muted">Clarify the problem, the users and the constraints before choosing tools or writing a line of code.</p>
+                  </div>
+                </div>
+                <div class="work-default">
+                  <span class="work-num">02</span>
+                  <div>
+                    <h4 class="text-sm font-semibold text-ink">Design for the next reader</h4>
+                    <p class="mt-1 text-[13px] leading-relaxed text-muted">Small modules, explicit interfaces and predictable errors. Code is read far more often than it is written.</p>
+                  </div>
+                </div>
+                <div class="work-default">
+                  <span class="work-num">03</span>
+                  <div>
+                    <h4 class="text-sm font-semibold text-ink">Test what matters</h4>
+                    <p class="mt-1 text-[13px] leading-relaxed text-muted">Validation where input enters, tests around core flows, and mocked or offline paths for external AI services.</p>
+                  </div>
+                </div>
+                <div class="work-default">
+                  <span class="work-num">04</span>
+                  <div>
+                    <h4 class="text-sm font-semibold text-ink">Document and hand off</h4>
+                    <p class="mt-1 text-[13px] leading-relaxed text-muted">Clear READMEs, focused PRs and async-friendly updates — so progress never depends on someone being online.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-7 rounded-2xl border border-line bg-accent-soft p-4">
+                <div class="flex items-start gap-3">
+                  <svg class="icon mt-0.5 text-[1.05rem] text-accent-text" aria-hidden="true"><use href="#i-globe"></use></svg>
+                  <div>
+                    <p class="text-sm font-semibold text-ink">Open to global teams</p>
+                    <p class="mt-1 text-[13px] leading-relaxed text-ink-soft">Remote worldwide, hybrid or on-site — including relocation and visa-sponsored roles.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Contact
+         ==================================================================== -->
+    <section id="contact" class="contact-panel theme-dark relative border-b border-line bg-bg text-ink" aria-labelledby="contact-title">
+      <div class="container-shell relative">
+        <div class="section-pad grid gap-12 lg:grid-cols-12 lg:gap-14">
+          <div class="reveal lg:col-span-5">
+            <p class="eyebrow">05 — Contact</p>
+            <h2 id="contact-title" class="section-title mt-5 !text-[2.15rem] sm:!text-[2.9rem] lg:!text-[3.35rem]">
+              Let's build something <span class="serif-accent">reliable.</span>
+            </h2>
+            <p class="mt-6 max-w-md text-[15.5px] leading-[1.8] text-ink-soft">
+              I'm available for full-stack, backend and AI automation roles — remote worldwide, hybrid or on-site, including relocation. Have a role, a project or a tricky problem? Send a note and I'll get back to you.
+            </p>
+
+            <div class="mt-9 space-y-3">
+              <div class="contact-row">
+                <a href="mailto:abzion2468@gmail.com" class="group flex min-w-0 flex-1 items-center gap-3.5">
+                  <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></span>
+                  <span class="min-w-0">
+                    <span class="block font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-muted">Email</span>
+                    <span class="mt-0.5 block truncate text-sm font-semibold text-ink transition group-hover:text-accent-text">abzion2468@gmail.com</span>
+                  </span>
+                </a>
+                <span id="copy-feedback" class="copy-feedback" aria-live="polite"></span>
+                <button type="button" class="copy-btn" data-copy-email aria-label="Copy email address to clipboard" title="Copy email address">
+                  <svg class="icon text-[0.9rem]" aria-hidden="true"><use href="#i-copy"></use></svg>
+                </button>
+              </div>
+
+              <a href="tel:+2348141662299" class="contact-row group">
+                <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg></span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-muted">Phone</span>
+                  <span class="mt-0.5 block text-sm font-semibold text-ink transition group-hover:text-accent-text">+234&nbsp;814&nbsp;166&nbsp;2299</span>
+                </span>
+                <svg class="icon text-[0.85rem] text-muted transition group-hover:text-accent-text" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+              </a>
+
+              <div class="contact-row">
+                <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg></span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-muted">Location</span>
+                  <span class="mt-0.5 block text-sm font-semibold text-ink">Abuja, Nigeria <span class="font-normal text-muted">· WAT (UTC+1)</span></span>
+                </span>
+                <span class="hidden items-center gap-1.5 font-mono text-[9px] font-medium uppercase tracking-[0.1em] text-accent-text sm:inline-flex">
+                  <span class="availability-dot" aria-hidden="true"></span> Online
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-2.5">
+              <a href="https://github.com/abrahamzion01" target="_blank" rel="noopener noreferrer" class="btn btn-secondary !min-h-[2.6rem] !px-4 !py-2.5 !text-[13px]">
+                <svg class="icon icon-brand text-[0.95rem]" aria-hidden="true"><use href="#i-github"></use></svg>
+                GitHub
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+              <a href="https://www.linkedin.com/in/abraham-zion-b098923b2/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary !min-h-[2.6rem] !px-4 !py-2.5 !text-[13px]">
+                <svg class="icon icon-brand text-[0.9rem]" aria-hidden="true"><use href="#i-linkedin"></use></svg>
+                LinkedIn
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+              <a href="assets/abraham-zion-resume.pdf" class="btn btn-ghost !min-h-[2.6rem] !px-3 !py-2.5 !text-[13px]" download="Abraham-Zion-Resume.pdf">
+                <svg class="icon text-[0.9rem]" aria-hidden="true"><use href="#i-download"></use></svg>
+                Download CV
+              </a>
+            </div>
+          </div>
+
+          <div class="reveal lg:col-span-7" style="--reveal-delay: 140ms">
+            <div class="rounded-[1.75rem] border border-line bg-surface p-6 sm:p-8 lg:p-9" style="box-shadow: var(--c-shadow);">
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <p class="font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] text-accent-text">Message form</p>
+                  <h3 class="mt-2 text-[1.55rem] font-semibold tracking-[-0.03em] text-ink sm:text-[1.7rem]">Tell me about the opportunity</h3>
+                </div>
+                <span class="hidden items-center gap-1.5 rounded-full border border-line bg-bg-soft px-3 py-1.5 font-mono text-[8.5px] font-medium uppercase tracking-[0.12em] text-muted sm:inline-flex">
+                  <svg class="icon text-[0.75rem] text-accent-text" aria-hidden="true"><use href="#i-lock"></use></svg>
+                  Validated in your browser
+                </span>
+              </div>
+
+              <form id="contact-form" class="mt-7" novalidate>
+                <div class="grid gap-x-5 gap-y-1 sm:grid-cols-2">
+                  <div class="field">
+                    <label for="name" class="form-label">Full name <span class="text-coral" aria-hidden="true">*</span></label>
+                    <input id="name" name="name" type="text" class="form-input" placeholder="e.g. Ada Lovelace" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="name-error">
+                    <p id="name-error" class="field-error" role="alert" hidden></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="email" class="form-label">Email address <span class="text-coral" aria-hidden="true">*</span></label>
+                    <input id="email" name="email" type="email" class="form-input" placeholder="you@company.com" autocomplete="email" inputmode="email" required maxlength="120" aria-describedby="email-error">
+                    <p id="email-error" class="field-error" role="alert" hidden></p>
+                  </div>
+
+                  <div class="field sm:col-span-2">
+                    <label for="subject" class="form-label">Subject <span class="text-coral" aria-hidden="true">*</span></label>
+                    <input id="subject" name="subject" type="text" class="form-input" placeholder="Full-stack role, project inquiry, collaboration…" autocomplete="off" required minlength="3" maxlength="100" aria-describedby="subject-error">
+                    <p id="subject-error" class="field-error" role="alert" hidden></p>
+                  </div>
+
+                  <div class="field sm:col-span-2">
+                    <div class="flex items-center justify-between gap-3">
+                      <label for="message" class="form-label !mb-0">Message <span class="text-coral" aria-hidden="true">*</span></label>
+                      <span id="message-count" class="font-mono text-[9.5px] font-medium tracking-[0.08em] text-muted" aria-hidden="true">0 / 1000</span>
+                    </div>
+                    <textarea id="message" name="message" rows="5" class="form-input mt-2 resize-y" placeholder="A little about the role, team or problem you're solving…" required minlength="20" maxlength="1000" aria-describedby="message-hint message-error"></textarea>
+                    <p id="message-hint" class="form-hint">At least 20 characters. Clear context helps me reply usefully.</p>
+                    <p id="message-error" class="field-error" role="alert" hidden></p>
+                  </div>
+                </div>
+
+                <!-- Honeypot for bots; hidden from people and assistive tech -->
+                <div class="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                  <label for="company-website">Leave this field empty</label>
+                  <input id="company-website" name="company-website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="mt-5 flex flex-col-reverse gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+                  <p class="max-w-[19rem] text-xs leading-relaxed text-muted">
+                    No data is sent to a server. On success, you'll get a pre-filled email draft to send from your own inbox.
+                  </p>
+                  <button type="submit" class="btn btn-primary w-full shrink-0 sm:w-auto" id="submit-btn">
+                    <span>Send message</span>
+                    <svg class="icon icon-arrow text-[0.9rem]" aria-hidden="true"><use href="#i-send"></use></svg>
+                  </button>
+                </div>
+              </form>
+
+              <div id="form-success" class="success-panel" tabindex="-1" hidden>
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent text-accent-ink">
+                  <svg class="icon h-7 w-7" aria-hidden="true"><use href="#i-check"></use></svg>
+                </div>
+                <p class="mt-5 font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] text-accent-text">Draft ready</p>
+                <h3 class="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink">Your message is ready to send.</h3>
+                <p class="mt-3 max-w-lg text-sm leading-relaxed text-muted">
+                  Open the email draft to review and send it from your own inbox. If your mail app doesn't open, email
+                  <a class="font-semibold text-accent-text underline decoration-accent-text/40 underline-offset-4 hover:decoration-accent-text" href="mailto:abzion2468@gmail.com">abzion2468@gmail.com</a>
+                  directly.
+                </p>
+                <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                  <a href="mailto:abzion2468@gmail.com" id="open-email-draft" class="btn btn-primary">
+                    Open email draft
+                    <svg class="icon text-[0.85rem]" aria-hidden="true"><use href="#i-external"></use></svg>
+                  </a>
+                  <button type="button" id="reset-form" class="btn btn-secondary">Write another message</button>
+                </div>
+                <p class="mt-4 flex items-start gap-2 text-xs leading-relaxed text-muted">
+                  <svg class="icon mt-0.5 text-[0.8rem] text-accent-text" aria-hidden="true"><use href="#i-lock"></use></svg>
+                  Validated and prepared entirely in this browser. Nothing was uploaded or stored on a server.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Footer
+       ====================================================================== -->
+  <footer class="relative bg-bg">
+    <div class="container-shell py-14 sm:py-16">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <a href="#home" class="brand inline-flex items-center gap-2.5">
+            <span class="brand-mark" aria-hidden="true">AZ</span>
+            <span class="flex flex-col leading-none">
+              <span class="text-[15px] font-bold tracking-[-0.025em] text-ink">Abraham Zion</span>
+              <span class="mt-1 font-mono text-[8.5px] font-medium uppercase tracking-[0.17em] text-muted">Full-stack developer</span>
+            </span>
+          </a>
+          <p class="mt-5 max-w-sm text-sm leading-relaxed text-muted">
+            Full-stack craft with backend depth. Building reliable web products, clean APIs and grounded AI automation from Abuja to teams anywhere.
+          </p>
+          <div class="mt-5 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.13em] text-ink-soft">
+            <span class="availability-dot" aria-hidden="true"></span>
+            Available for remote &amp; relocation roles
+          </div>
+        </div>
+
+        <nav class="md:col-span-3 md:col-start-7" aria-label="Footer explore">
+          <h2 class="font-mono text-[9.5px] font-medium uppercase tracking-[0.17em] text-muted">Explore</h2>
+          <ul class="mt-4 space-y-2.5">
+            <li><a class="footer-link" href="#about">About</a></li>
+            <li><a class="footer-link" href="#expertise">Expertise</a></li>
+            <li><a class="footer-link" href="#projects">Selected work</a></li>
+            <li><a class="footer-link" href="#experience">Experience</a></li>
+            <li><a class="footer-link" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav class="md:col-span-3" aria-label="Footer connect">
+          <h2 class="font-mono text-[9.5px] font-medium uppercase tracking-[0.17em] text-muted">Connect</h2>
+          <ul class="mt-4 space-y-2.5">
+            <li>
+              <a class="footer-link" href="https://github.com/abrahamzion01" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-brand text-[0.95rem]" aria-hidden="true"><use href="#i-github"></use></svg>
+                GitHub <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
+              <a class="footer-link" href="https://www.linkedin.com/in/abraham-zion-b098923b2/" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-brand text-[0.9rem]" aria-hidden="true"><use href="#i-linkedin"></use></svg>
+                LinkedIn <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
+              <a class="footer-link" href="mailto:abzion2468@gmail.com">
+                <svg class="icon text-[0.9rem]" aria-hidden="true"><use href="#i-mail"></use></svg>
+                Email
+              </a>
+            </li>
+            <li>
+              <a class="footer-link" href="assets/abraham-zion-resume.pdf" download="Abraham-Zion-Resume.pdf">
+                <svg class="icon text-[0.9rem]" aria-hidden="true"><use href="#i-download"></use></svg>
+                Download CV
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>© <span id="year">2026</span> Abraham Zion. Built with care in Abuja, Nigeria.</p>
+        <p class="font-mono text-[9px] font-medium uppercase tracking-[0.14em]">HTML · Tailwind CSS · Vanilla JavaScript</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Case study dialog
+       ====================================================================== -->
+  <dialog id="case-study-dialog" class="case-dialog" aria-labelledby="case-study-title">
+    <div class="flex items-start justify-between gap-4 border-b border-line p-6 sm:p-8">
+      <div class="min-w-0">
+        <p class="eyebrow" id="case-study-kicker">Case study</p>
+        <h2 id="case-study-title" class="mt-3 text-[1.75rem] font-semibold leading-tight tracking-[-0.035em] text-ink sm:text-[2.1rem]">Project title</h2>
+      </div>
+      <button type="button" id="case-study-close" class="icon-btn shrink-0" aria-label="Close case study">
+        <svg class="icon text-[1.05rem]" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+
+    <div class="case-dialog-scroll px-6 py-6 sm:px-8 sm:py-7">
+      <div id="case-study-tags" class="flex flex-wrap gap-2"></div>
+      <div id="case-study-body" class="mt-6 space-y-6"></div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-bg-soft/70 px-6 py-4 sm:px-8">
+      <button type="button" id="case-study-back" class="project-link">
+        <svg class="icon rotate-180 text-[0.85rem]" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        Back to projects
+      </button>
+      <div id="case-study-links" class="flex flex-wrap items-center gap-2.5"></div>
+    </div>
+  </dialog>
+
+  <button type="button" id="to-top" class="to-top is-hidden" aria-label="Back to top" title="Back to top">
+    <svg class="icon text-[1.05rem]" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+  </button>
+
+  <noscript>
+    <div style="position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:80;border:1px solid #b4ad99;border-radius:1rem;background:#fbf9f3;color:#122019;padding:0.9rem 1.1rem;font-size:0.85rem;box-shadow:0 16px 40px -20px rgba(0,0,0,.4);">
+      JavaScript is off. You can browse the portfolio normally, but the contact form validation, project filters and theme toggle need JavaScript enabled.
+    </div>
+  </noscript>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
 </html>

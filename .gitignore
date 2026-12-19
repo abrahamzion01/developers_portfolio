@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Local tooling / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Environment files
+.env
+.env.*
+
+# Note: assets/css/styles.css is committed on purpose so the site runs as-is
+# on any static host without a build step.
