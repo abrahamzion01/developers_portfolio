@@ -10,5 +10,9 @@ Thumbs.db
 .env
 .env.*
 
+# Vercel project link (created by `vercel link`)
+.vercel/
+
 # Note: assets/css/styles.css is committed on purpose so the site runs as-is
 # on any static host without a build step.
+.vercel

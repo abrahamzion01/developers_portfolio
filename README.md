@@ -157,15 +157,21 @@ button and a "Back to portfolio" link.
 Everything is static — any host works. Since styles are precompiled, **no build command is required**
 on the host.
 
+**Live site:** <https://portfolio-zion-8e4a.vercel.app/>
+
+- **Vercel (current host):** `vercel.json` sets the project to "Other" framework with output
+  directory `.` and no install/build command, plus long-lived cache headers for fonts/images and
+  security headers. Deploy from a clean checkout with `npx vercel deploy --prod`, or connect the
+  GitHub repository in the Vercel dashboard (production branch `feature/portfolio-setup`) for
+  automatic deploys on every push.
 - **GitHub Pages:** push this folder to a repository, enable Pages → deploy from branch (root).
   Relative asset paths work for both user sites (`username.github.io`) and project sites
   (`username.github.io/repo/`).
-- **Netlify / Vercel / Cloudflare Pages:** publish directory `.`, no build command (or use
+- **Netlify / Cloudflare Pages:** publish directory `.`, no build command (or use
   `npm run build:css` as the build command if you prefer to compile remotely).
-- **Before sharing on social media:** the Open Graph/Twitter image tags in `index.html` use a relative
-  path (`assets/images/og-preview.png`). Scrapers need an absolute URL, so replace it with
-  `https://your-domain.example/assets/images/og-preview.png` after deployment, and add a canonical
-  link if you have a custom domain.
+- **Social previews:** the Open Graph/Twitter tags in `index.html` use the absolute production URL
+  (`https://portfolio-zion-8e4a.vercel.app/assets/images/og-preview.png`). If you move to a custom
+  domain, update the `canonical`, `og:url`, `og:image` and `twitter:image` tags to match.
 
 ## Quality checks performed
 
