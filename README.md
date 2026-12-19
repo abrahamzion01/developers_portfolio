@@ -161,9 +161,9 @@ on the host.
 
 - **Vercel (current host):** `vercel.json` sets the project to "Other" framework with output
   directory `.` and no install/build command, plus long-lived cache headers for fonts/images and
-  security headers. Deploy from a clean checkout with `npx vercel deploy --prod`, or connect the
-  GitHub repository in the Vercel dashboard (production branch `feature/portfolio-setup`) for
-  automatic deploys on every push.
+  security headers. The project is connected to this GitHub repository, so every push to
+  `feature/portfolio-setup` (the production branch) deploys automatically. You can also deploy a
+  local checkout manually with `npx vercel deploy --prod`.
 - **GitHub Pages:** push this folder to a repository, enable Pages → deploy from branch (root).
   Relative asset paths work for both user sites (`username.github.io`) and project sites
   (`username.github.io/repo/`).
