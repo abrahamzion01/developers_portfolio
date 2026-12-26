@@ -110,11 +110,10 @@ portfolio/
 
 - **Text, projects and links** live directly in `index.html`. Each project card uses
   `data-project-card`, `data-categories` (space-separated filter keys) and `data-case-study` (slug).
-- **Filter counts** are hard-coded on the filter buttons (`All 8`, `Full-stack 2`,
--  `AI & automation 2`, `Frontend 4`, `Backend & CLI 3`). Update them if you add or remove a project,
-- and adjust the matching `data-categories` values. The "Showing N projects" line is calculated by JavaScript.
+-- **Filter counts** are hard-coded on the filter buttons (`All 8`, `Full-stack 2`, `AI & automation 2`, `Frontend 4`, `Backend & CLI 3`). Update them if you add or remove a project, and adjust the matching `data-categories` values. The "Showing N projects" line is calculated by JavaScript.
+
   Note: Some projects belong to more than one category, so category counts overlap and do not sum to 8.&#x20;
-.
+
 - **Case studies** are defined in the `CASE_STUDIES` object in `assets/js/main.js` (kicker, title, tags,
   challenge, build, highlights, links). The dialog content is built from that object.
 - **Design tokens** (colours, shadows, fonts) are CSS custom properties at the top of `src/input.css`.
